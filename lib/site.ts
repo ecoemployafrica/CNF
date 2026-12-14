@@ -15,7 +15,7 @@ export const contact = {
 
 export const donateUrl = "https://wa.me/233204900427";
 export const whatsappChatUrl = `https://wa.me/233204900427?text=${encodeURIComponent(
-  "Hello CorpNation Foundation, I'd like to know more about your work.",
+  "Hi CorpNation Foundation! I visited your website and I'd like to support the 4R+ Climate Project. Could you share how I can volunteer, partner or donate?",
 )}`;
 
 export function donateMessageUrl(message: string) {
