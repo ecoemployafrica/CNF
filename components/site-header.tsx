@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import { navLinks } from "@/lib/site";
+import { donateUrl, navLinks } from "@/lib/site";
 import { ButtonLink } from "@/components/ui";
 
 export function SiteHeader() {
@@ -50,7 +50,7 @@ export function SiteHeader() {
           <ButtonLink href="/login" variant="outline" className="px-5 py-2.5">
             Member Login
           </ButtonLink>
-          <ButtonLink href="/get-involved#donate" className="px-5 py-2.5">
+          <ButtonLink href={donateUrl} target="_blank" rel="noopener noreferrer" className="px-5 py-2.5">
             Donate
           </ButtonLink>
         </div>
@@ -88,7 +88,7 @@ export function SiteHeader() {
               <ButtonLink href="/login" variant="outline" className="flex-1" onClick={() => setOpen(false)}>
                 Member Login
               </ButtonLink>
-              <ButtonLink href="/get-involved#donate" className="flex-1" onClick={() => setOpen(false)}>
+              <ButtonLink href={donateUrl} target="_blank" rel="noopener noreferrer" className="flex-1" onClick={() => setOpen(false)}>
                 Donate
               </ButtonLink>
             </li>

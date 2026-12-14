@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Heart } from "lucide-react";
-import { openMail } from "@/lib/mailto";
+import { donateMessageUrl } from "@/lib/site";
 import { Button } from "@/components/ui";
 import { Field } from "@/components/forms/field";
 
@@ -19,11 +19,13 @@ export function DonateForm() {
         e.preventDefault();
         const d = new FormData(e.currentTarget);
         const value = amount === "custom" ? custom : String(amount);
-        openMail("Donation pledge", {
-          Amount: `$${value}`,
-          Name: String(d.get("donor-name") ?? ""),
-          Email: String(d.get("donor-email") ?? ""),
-        });
+        const message = [
+          "Hello CorpNation Foundation, I would like to donate.",
+          `Amount: $${value}`,
+          `Name: ${String(d.get("donor-name") ?? "")}`,
+          `Email: ${String(d.get("donor-email") ?? "")}`,
+        ].join("\n");
+        window.open(donateMessageUrl(message), "_blank", "noopener,noreferrer");
       }}
     >
       <fieldset className="flex flex-col gap-3">
@@ -75,8 +77,8 @@ export function DonateForm() {
         <Heart className="size-5" /> Donate Now
       </Button>
       <p className="text-xs leading-relaxed text-muted-foreground">
-        Your pledge is sent to our team by email, and we&apos;ll reply with secure payment details (Mobile Money or bank
-        transfer).
+        This opens WhatsApp with your pledge details so our team can share secure payment details (Mobile Money or
+        bank transfer).
       </p>
     </form>
   );

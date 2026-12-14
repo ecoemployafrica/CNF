@@ -4,7 +4,7 @@ import { ArrowRight, Quote } from "lucide-react";
 import { ButtonLink, Eyebrow, SectionHeading } from "@/components/ui";
 import { VideoEmbed } from "@/components/video-embed";
 import { initiatives } from "@/lib/initiatives";
-import { documentary, gallery } from "@/lib/site";
+import { documentary, donateUrl, gallery } from "@/lib/site";
 
 export function AboutSnippet() {
   return (
@@ -246,7 +246,7 @@ export function CtaBand() {
           Every bottle recovered is a step toward a cleaner Ghana.
         </h2>
         <div className="flex flex-wrap gap-3">
-          <ButtonLink href="/get-involved#donate" variant="light">
+          <ButtonLink href={donateUrl} target="_blank" rel="noopener noreferrer" variant="light">
             Donate Now
           </ButtonLink>
           <ButtonLink href="/get-involved#volunteer" variant="ghost-light">

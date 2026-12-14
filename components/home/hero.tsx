@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { ButtonLink, Eyebrow } from "@/components/ui";
-import { impact } from "@/lib/site";
+import { donateUrl, impact } from "@/lib/site";
 
 export function Hero() {
   return (
@@ -28,7 +28,7 @@ export function Hero() {
           and businesses, and put income back into the hands of the people doing the work.
         </p>
         <div className="rise flex flex-wrap gap-3 [animation-delay:240ms]">
-          <ButtonLink href="/get-involved#donate" className="px-8 py-4 text-base">
+          <ButtonLink href={donateUrl} target="_blank" rel="noopener noreferrer" className="px-8 py-4 text-base">
             Donate Now
           </ButtonLink>
           <ButtonLink href="/get-involved#volunteer" variant="ghost-light" className="px-8 py-4 text-base">

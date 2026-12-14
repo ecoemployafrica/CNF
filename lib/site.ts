@@ -13,6 +13,12 @@ export const contact = {
   address: "Accra, Greater Accra Region, Ghana",
 };
 
+export const donateUrl = "https://wa.me/233204900427";
+
+export function donateMessageUrl(message: string) {
+  return `${donateUrl}?text=${encodeURIComponent(message)}`;
+}
+
 export const socials = {
   facebook: "https://web.facebook.com/CorpNationFoundation",
   instagram: "https://www.instagram.com/corpnationfoundation",
